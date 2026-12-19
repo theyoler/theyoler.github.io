@@ -78,11 +78,9 @@ small{font-size:15px;text-shadow:2px 2px #000}small a{color:#ffff8a}
 <script>
 {
 const $=i=>document.getElementById(i), root=document.body, calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const test=location.hash==='#assaig';
 // 18:00 a Espanya (CET, UTC+1)
-const END=test?Date.now()+20000:Date.parse('2026-12-23T18:00:00+01:00');
-const START=test?Date.now():Date.parse('2026-12-19T18:00:00+01:00');
-if(test)$('splash').textContent='Assaig: el final arriba en 20 segons!';
+const END=Date.parse('2026-12-23T18:00:00+01:00');
+const START=Date.parse('2026-12-19T18:00:00+01:00');
 
 /* ---------- Música original, sintetitzada ---------- */
 // peça original; la partitura és a musica-font.js
