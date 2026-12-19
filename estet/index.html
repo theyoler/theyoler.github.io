@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Obertura Villa d'Estet</title>
-<meta name="claude:search" content="Compte enrere èpic en català fins a l'obertura de la Villa d'Estet, dimecres 23 de desembre a les 18 h. Es prem un botó, les portes de blocs s'obren i sona música èpica. Estètica de joc de blocs pixelat, amb barra d'experiència i focs artificials al final. Countdown timer, Minecraft style.">
+<meta name="claude:search" content="Compte enrere èpic en català fins a l'obertura de la Villa d'Estet, dimecres 23 de desembre a les 18 h. Es prem un botó per posar música èpica, i les portes de blocs s'obren soles quan el comptador arriba a zero. Estètica de joc de blocs pixelat, amb barra d'experiència i focs artificials al final. Countdown timer, Minecraft style.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap">
 <style>
@@ -68,9 +68,9 @@ small{font-size:15px;text-shadow:2px 2px #000}small a{color:#ffff8a}
 </header>
 <footer>
 <div id="xp"><p id="lvl"></p><div id="bar"></div></div>
-<button id="go">Obre les portes</button>
+<button id="go">Posa la música</button>
 <div class="row" id="ctl"><button id="mute">Silencia</button><button id="full" aria-label="Pantalla completa">Pantalla</button></div>
-<small id="msg" aria-live="polite">Puja el volum abans d'obrir.</small>
+<small id="msg" aria-live="polite">Les portes s'obriran soles quan el comptador arribi a zero.</small>
 </footer>
 </main>
 <script src="mon.js"></script>
@@ -124,7 +124,7 @@ const boom=v=>{if(!ac)return;const t=ac.currentTime+.02;fxK.drum(t,v,120,30,1.8)
 $('mute').onclick=()=>{muted=!muted;if(vol)vol.gain.value=muted?0:1;if(own)own.muted=muted;if(ytOk)muted?yt.mute():yt.unMute();$('mute').textContent=muted?'Activa so':'Silencia'};
 $('full').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();p?.catch(()=>{$('msg').textContent='Aquí no es pot posar a pantalla completa.'})};
 const doors=()=>{root.classList.add('open');document.querySelectorAll('.leaf').forEach(x=>x.classList.add('shake'))};
-$('go').onclick=()=>{root.classList.add('in');doors();play();$('mute').focus({preventScroll:true})};
+$('go').onclick=()=>{root.classList.add('in');play();$('mute').focus({preventScroll:true})};
 
 /* ---------- Partícules de blocs i focs artificials ---------- */
 const cv=$('fx'),g=cv.getContext('2d');let W,H,P=[];
@@ -154,7 +154,7 @@ function tick(){
   root.classList.toggle('last',left>0&&left<=10);
   if(left>0&&left<=10){$('s').classList.remove('hit');void $('s').offsetWidth;$('s').classList.add('hit');boom(1)}
   document.title=left?(d?d+'d ':'')+two(h)+':'+two(m)+':'+two(s)+" · Villa d'Estet":"La Villa d'Estet és oberta!";
-  if(!left){clearInterval(timer);root.classList.add('done');$('go').textContent='Posa la música';if(!first){doors();$('flash').classList.add('go');boom(1.2)}else root.classList.add('open')}}
+  if(!left){clearInterval(timer);root.classList.add('done');if(!root.classList.contains('in'))$('msg').textContent='';if(!first){doors();$('flash').classList.add('go');boom(1.2)}else root.classList.add('open')}}
 const timer=setInterval(tick,100);tick();
 }
 </script>
