@@ -36,7 +36,8 @@ h1{margin:0;font-size:clamp(30px,6vw,64px);line-height:1.05;text-shadow:.08em .0
 .last #clock b{font-size:min(50vh,60vw);color:#ffff55}
 .done #clock,.done #xp{display:none}
 #after{display:none;font-size:clamp(46px,11vw,140px);line-height:1;margin:5vh 0 0;font-weight:700;color:#ffff55;text-shadow:.06em .06em #3f3f15,0 0 .5em #000a}
-.done #after{display:block}.done h1,.done #splash{display:none}
+#ip{display:none;margin-top:clamp(16px,4vh,40px);font-size:clamp(27px,5vw,64px);line-height:1.1;font-weight:700;padding:10px 24px;background:#0f0828cc;box-shadow:none;text-shadow:.07em .07em #3a1030}
+.done #ip{display:block}.done #after{display:block}.done h1,.done #splash{display:none}
 footer{background:#0f0828b8;border:3px solid #000;padding:10px 16px;width:min(800px,100%);display:grid;gap:12px;justify-items:center}
 #xp{width:100%}#xp p{margin:0 0 4px;color:#80ff20;text-shadow:2px 2px #000}
 #bar{height:16px;border:3px solid #000;background:repeating-linear-gradient(90deg,#0000 0 calc(5% - 3px),#000 calc(5% - 3px) 5%),linear-gradient(90deg,#6fe01c var(--p,0%),#2c3a22 var(--p,0%))}
@@ -65,6 +66,7 @@ small{font-size:15px;text-shadow:2px 2px #000}small a{color:#ffff8a}
 <p id="splash">Dimecres 23 de desembre, a les 18 h!</p>
 <div id="clock" role="timer"><div><b id="d">0</b><span>dies</span></div><div><b id="h">00</b><span>hores</span></div><div><b id="m">00</b><span>minuts</span></div><div><b id="s">00</b><span>segons</span></div></div>
 <p id="after">La Villa d'Estet és oberta!</p>
+<button id="ip" title="Copia l'adreça"></button>
 </header>
 <footer>
 <div id="xp"><p id="lvl"></p><div id="bar"></div></div>
@@ -157,7 +159,8 @@ function tick(){
   root.classList.toggle('last',left>0&&left<=10);
   if(left>0&&left<=10){$('s').classList.remove('hit');void $('s').offsetWidth;$('s').classList.add('hit');boom(1)}
   document.title=left?(d?d+'d ':'')+two(h)+':'+two(m)+':'+two(s)+" · Villa d'Estet":"La Villa d'Estet és oberta!";
-  if(!left){clearInterval(timer);root.classList.add('done');if(!root.classList.contains('in'))$('msg').textContent='';if(!first){doors();$('flash').classList.add('go');boom(1.2)}else root.classList.add('open')}}
+  if(!left){clearInterval(timer);root.classList.add('done');const ip=atob('ZXN0ZXQuZmFsaXhzcnYubWU=');$('ip').textContent=ip;
+    $('ip').onclick=()=>navigator.clipboard.writeText(ip).then(()=>{$('ip').textContent='Copiat!';setTimeout(()=>$('ip').textContent=ip,1200)}).catch(()=>{});if(!root.classList.contains('in'))$('msg').textContent='';if(!first){doors();$('flash').classList.add('go');boom(1.2)}else root.classList.add('open')}}
 const timer=setInterval(tick,100);tick();
 }
 </script>
