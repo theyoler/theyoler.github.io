@@ -159,7 +159,7 @@ function tick(){
   root.classList.toggle('last',left>0&&left<=10);
   if(left>0&&left<=10){$('s').classList.remove('hit');void $('s').offsetWidth;$('s').classList.add('hit');boom(1)}
   document.title=left?(d?d+'d ':'')+two(h)+':'+two(m)+':'+two(s)+" · Villa d'Estet":"La Villa d'Estet és oberta!";
-  if(!left){clearInterval(timer);root.classList.add('done');const ip=atob('ZXN0ZXQuZmFsaXhzcnYubWU=');$('ip').textContent=ip;
+  if(!left){clearInterval(timer);root.classList.add('done');const ip=atob('a2l3aS5mcHMubXM6MTE4MjE=');$('ip').textContent=ip;
     $('ip').onclick=()=>navigator.clipboard.writeText(ip).then(()=>{$('ip').textContent='Copiat!';setTimeout(()=>$('ip').textContent=ip,1200)}).catch(()=>{});if(!root.classList.contains('in'))$('msg').textContent='';if(!first){doors();$('flash').classList.add('go');boom(1.2)}else root.classList.add('open')}}
 const timer=setInterval(tick,100);tick();
 }
